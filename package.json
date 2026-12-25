@@ -1,0 +1,44 @@
+{
+  "name": "farras-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portofolio statis Farras Ahmad Dany Fauzan — HTML, Tailwind CSS v4, dan Alpine.js.",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "npm run build:icons && npm run build:css && npm run build:js",
+    "vercel-build": "npm run build && node scripts/pack-static.mjs",
+    "build:icons": "node scripts/build-icons.mjs",
+    "build:css": "tailwindcss -i ./src/styles.css -o ./assets/css/style.css --minify",
+    "build:js": "esbuild src/app.js --bundle --minify --format=iife --target=es2020 --outfile=assets/js/app.js",
+    "watch:css": "tailwindcss -i ./src/styles.css -o ./assets/css/style.css --watch",
+    "watch:js": "esbuild src/app.js --bundle --format=iife --target=es2020 --outfile=assets/js/app.js --watch",
+    "validate": "html-validate -c scripts/.htmlvalidate.json index.html works.html stack.html process.html 404.html",
+    "check:links": "node scripts/links.mjs",
+    "check:external": "node scripts/check-external.mjs",
+    "qa": "node scripts/qa.mjs",
+    "a11y": "node scripts/a11y.mjs"
+  },
+  "keywords": [
+    "portfolio",
+    "tailwindcss",
+    "alpinejs",
+    "static-site"
+  ],
+  "author": "Farras Ahmad Dany Fauzan",
+  "license": "MIT",
+  "dependencies": {
+    "@alpinejs/collapse": "^3.17.6",
+    "@alpinejs/intersect": "^3.17.6",
+    "alpinejs": "^3.17.6"
+  },
+  "devDependencies": {
+    "@phosphor-icons/core": "^2.1.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "html-validate": "^11.4.0",
+    "playwright-core": "^1.66.1",
+    "tailwindcss": "^4.3.5"
+  }
+}

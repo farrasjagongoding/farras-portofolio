@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perjalanan — Farras Ahmad | Web Developer &amp; AI Enthusiast</title>
+  <meta name="description" content="Perjalanan Farras Ahmad: Praktik Industri di Divisi IT PT Mirota KSM, Ketua Kelompok KKN M 30191 UNY, HIMANIKA UNY, kepanitiaan, dan pendidikan S1 Teknologi Informasi UNY.">
+  <meta name="author" content="Farras Ahmad Dany Fauzan">
+  <meta name="theme-color" content="#FFE600">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Perjalanan — Farras Ahmad">
+  <meta property="og:description" content="Jejak belajar, organisasi, dan kerja Farras Ahmad—diurutkan dari yang terbaru.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body x-data class="bg-paper font-sans text-ink antialiased" :class="{ 'overflow-hidden': $store.site.mobileOpen }" @keydown.escape.window="$store.site.closeMenu()">
+
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[120] focus:border-[3px] focus:border-ink focus:bg-acid focus:px-4 focus:py-3 focus:font-display focus:text-sm focus:font-black focus:uppercase focus:shadow-hard-sm">Lewati ke konten utama</a>
+
+  <div class="scroll-progress" :style="`width: ${$store.site.progress}%`" aria-hidden="true"></div>
+
+  <!-- ============================== HEADER ============================== -->
+  <header class="sticky top-0 z-50 border-b-4 border-ink bg-paper">
+    <div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
+      <a href="index.html" class="group inline-flex items-center gap-3">
+        <span class="grid h-10 w-10 place-items-center border-[3px] border-ink bg-acid shadow-hard-sm transition-transform duration-500 group-hover:rotate-90">
+          <i data-icon="asterisk" class="text-[1.55rem]"></i>
+        </span>
+        <span class="flex flex-col leading-none">
+          <span class="font-display text-[1.35rem] font-black uppercase leading-none tracking-[-0.04em]">Farras<span class="text-coral">.</span></span>
+          <span class="mt-1 font-mono text-[9px] font-bold uppercase tracking-[0.22em] text-ink/60">Web &amp; AI</span>
+        </span>
+        <span class="sr-only"> — beranda</span>
+      </a>
+
+      <nav class="hidden items-center gap-7 lg:flex" aria-label="Navigasi utama">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="works.html" class="nav-link">Proyek</a>
+        <a href="stack.html" class="nav-link">Stack</a>
+        <a href="process.html" class="nav-link" aria-current="page">Perjalanan</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="index.html#kontak" class="btn-press hidden min-h-[44px] items-center gap-2 border-[3px] border-ink bg-acid px-4 py-2 font-display text-sm font-extrabold uppercase tracking-wide shadow-hard-sm sm:inline-flex">
+          Ngobrol <i data-icon="arrow-up-right" class="text-base"></i>
+        </a>
+        <button type="button" class="grid h-11 w-11 place-items-center border-[3px] border-ink bg-paper shadow-hard-sm lg:hidden" aria-controls="mobile-menu" :aria-expanded="$store.site.mobileOpen ? 'true' : 'false'" aria-label="Buka menu navigasi" @click="$store.site.mobileOpen = !$store.site.mobileOpen">
+          <span x-show="!$store.site.mobileOpen"><i data-icon="list" class="text-2xl"></i></span>
+          <span x-show="$store.site.mobileOpen" x-cloak><i data-icon="x" class="text-2xl"></i></span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="border-t-4 border-ink bg-paper lg:hidden" x-show="$store.site.mobileOpen" x-collapse x-cloak>
+      <nav class="mx-auto flex max-w-7xl flex-col px-5 py-3 sm:px-8" aria-label="Navigasi seluler">
+        <a href="index.html" class="flex min-h-[58px] items-center justify-between border-b-2 border-ink/15 px-3 font-display text-2xl font-black uppercase leading-none" @click="$store.site.mobileOpen = false">
+          <span><span class="mr-3 font-mono text-[11px] font-bold text-ink/60">01</span>Beranda</span>
+          <i data-icon="arrow-up-right" class="text-xl"></i>
+        </a>
+        <a href="works.html" class="flex min-h-[58px] items-center justify-between border-b-2 border-ink/15 px-3 font-display text-2xl font-black uppercase leading-none" @click="$store.site.mobileOpen = false">
+          <span><span class="mr-3 font-mono text-[11px] font-bold text-ink/60">02</span>Proyek</span>
+          <i data-icon="arrow-up-right" class="text-xl"></i>
+        </a>
+        <a href="stack.html" class="flex min-h-[58px] items-center justify-between border-b-2 border-ink/15 px-3 font-display text-2xl font-black uppercase leading-none" @click="$store.site.mobileOpen = false">
+          <span><span class="mr-3 font-mono text-[11px] font-bold text-ink/60">03</span>Stack</span>
+          <i data-icon="arrow-up-right" class="text-xl"></i>
+        </a>
+        <a href="process.html" class="flex min-h-[58px] items-center justify-between border-b-2 border-ink/15 bg-acid px-3 font-display text-2xl font-black uppercase leading-none" aria-current="page" @click="$store.site.mobileOpen = false">
+          <span><span class="mr-3 font-mono text-[11px] font-bold text-ink/60">04</span>Perjalanan</span>
+          <span class="border-2 border-ink bg-paper px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider">Di sini</span>
+        </a>
+        <a href="index.html#kontak" class="btn-press mt-4 mb-2 inline-flex min-h-[54px] items-center justify-center gap-2 border-[3px] border-ink bg-acid px-5 py-3 font-display text-lg font-black uppercase shadow-hard" @click="$store.site.mobileOpen = false">
+          Mulai ngobrol <i data-icon="paper-plane-tilt" class="text-xl"></i>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================== HERO ============================== -->
+    <section class="relative overflow-hidden border-b-4 border-ink bg-paper" aria-labelledby="process-title">
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-24 grid-dots opacity-20" aria-hidden="true"></div>
+      <i data-icon="asterisk" class="spin-slow pointer-events-none absolute -right-12 top-12 hidden text-[15rem] leading-none text-ink/[0.05] xl:block" aria-hidden="true"></i>
+
+      <div class="relative mx-auto max-w-7xl px-5 pb-16 pt-9 sm:px-8 sm:pb-20 sm:pt-11 lg:px-10 lg:pb-24 lg:pt-14">
+        <nav aria-label="Breadcrumb" class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-ink/60">
+          <ol class="flex flex-wrap items-center gap-2">
+            <li><a href="index.html" class="underline-offset-4 hover:text-ink hover:underline">Beranda</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="text-ink">Perjalanan</li>
+          </ol>
+        </nav>
+
+        <div class="mt-7 grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
+          <div class="lg:col-span-7">
+            <span class="tag tag-coral hero-rise"><i data-icon="rocket-launch"></i> Perjalanan &amp; pengalaman</span>
+            <h1 id="process-title" class="headline display-page mt-6 text-balance">
+              <span class="hero-rise block">Jejak</span>
+              <span class="hero-rise block" style="--rise-delay: 90ms"><span class="highlight-sky">belajar</span> &amp; kerja.</span>
+            </h1>
+            <p class="hero-rise mt-6 max-w-xl text-base font-semibold leading-relaxed text-ink/70 sm:text-lg" style="--rise-delay: 180ms">
+              Dari kepanitiaan sekolah sampai Praktik Industri di Divisi IT PT Mirota KSM. Ini urutan hal-hal yang membentuk cara saya bekerja—ditulis apa adanya, diurutkan dari yang terbaru.
+            </p>
+            <div class="hero-rise mt-8 flex flex-col gap-4 sm:flex-row" style="--rise-delay: 260ms">
+              <a href="#perjalanan" class="btn-press inline-flex min-h-[54px] items-center justify-center gap-3 border-4 border-ink bg-acid px-6 py-3 font-display text-base font-black uppercase tracking-wide shadow-hard">
+                Mulai dari yang terbaru <i data-icon="arrow-down-right" class="text-xl"></i>
+              </a>
+              <a href="#pendidikan" class="btn-press inline-flex min-h-[54px] items-center justify-center gap-3 border-4 border-ink bg-paper px-6 py-3 font-display text-base font-black uppercase tracking-wide shadow-hard">
+                <i data-icon="graduation-cap" class="text-xl"></i> Pendidikan
+              </a>
+            </div>
+          </div>
+
+          <!-- Status card -->
+          <div class="hero-zoom relative mx-auto w-full max-w-[26rem] px-2 pb-7 sm:px-0 lg:col-span-5" style="--rise-delay: 200ms">
+            <div class="rotate-[1.2deg] border-4 border-ink bg-paper shadow-hard-xl transition-transform duration-500 hover:rotate-0">
+              <div class="window-bar">
+                <span class="truncate font-mono text-[10px] font-bold uppercase tracking-[0.16em]">~/status.txt</span>
+                <span class="window-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              </div>
+              <div class="p-5 sm:p-6">
+                <p class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-ink/60">Sedang berjalan</p>
+                <p class="headline mt-2 text-3xl sm:text-4xl">Praktik Industri</p>
+                <p class="mt-2 text-base font-bold">Divisi IT · PT Mirota KSM</p>
+                <p class="mt-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-ink/60">Okt — Des 2026 · Yogyakarta (WFO)</p>
+
+                <ul class="mt-5 space-y-3 border-t-2 border-ink/10 pt-4">
+                  <li class="flex items-start gap-3">
+                    <span class="grid h-9 w-9 shrink-0 place-items-center border-2 border-ink bg-sky"><i data-icon="graduation-cap" class="text-base"></i></span>
+                    <div>
+                      <p class="font-display text-sm font-black uppercase leading-tight">S1 Teknologi Informasi</p>
+                      <p class="mt-0.5 text-sm font-semibold leading-snug text-ink/65">Universitas Negeri Yogyakarta · 2023 — sekarang</p>
+                    </div>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="grid h-9 w-9 shrink-0 place-items-center border-2 border-ink bg-acid"><i data-icon="users-three" class="text-base"></i></span>
+                    <div>
+                      <p class="font-display text-sm font-black uppercase leading-tight">Ketua Kelompok KKN M 30191</p>
+                      <p class="mt-0.5 text-sm font-semibold leading-snug text-ink/65">Universitas Negeri Yogyakarta · Jul — Sep 2026</p>
+                    </div>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="grid h-9 w-9 shrink-0 place-items-center border-2 border-ink bg-coral"><i data-icon="tree-structure" class="text-base"></i></span>
+                    <div>
+                      <p class="font-display text-sm font-black uppercase leading-tight">Ketua Bidang 3</p>
+                      <p class="mt-0.5 text-sm font-semibold leading-snug text-ink/65">HIMANIKA UNY · 2025 — 2026</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <span class="sticker absolute bottom-0 left-0 z-10 -rotate-3 bg-coral sm:-left-4">
+              <span class="relative flex h-2 w-2" aria-hidden="true"><span class="absolute inline-flex h-full w-full animate-ping bg-ink opacity-50"></span><span class="relative inline-flex h-2 w-2 border border-ink bg-paper"></span></span>
+              Masih berjalan
+            </span>
+            <i data-icon="sparkle" class="float-slow pointer-events-none absolute -right-5 top-6 hidden text-4xl text-ink drop-shadow-[3px_3px_0_#38B6FF] sm:block" aria-hidden="true"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== PENDIDIKAN ============================== -->
+    <section id="pendidikan" class="relative border-b-4 border-ink bg-paper py-16 sm:py-20" aria-labelledby="edu-title">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div class="reveal flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" x-intersect:enter.once="$el.classList.add('reveal-visible')">
+          <div>
+            <span class="tag tag-sky"><i data-icon="graduation-cap"></i> Pendidikan</span>
+            <h2 id="edu-title" class="headline display-section mt-5">Dua <span class="text-outline">bangku.</span></h2>
+          </div>
+          <p class="max-w-md text-base font-semibold leading-relaxed text-ink/70">Formal di kampus, terbentuk lewat organisasi dan kepanitiaan.</p>
+        </div>
+
+        <div class="mt-10 grid gap-7 md:grid-cols-2">
+          <div class="reveal h-full" x-intersect:enter.once="$el.classList.add('reveal-visible')">
+            <article class="card-lift flex h-full flex-col border-4 border-ink bg-mist p-6 shadow-hard sm:p-8">
+              <div class="flex items-start justify-between gap-4">
+                <span class="grid h-14 w-14 place-items-center border-[3px] border-ink bg-sky shadow-hard-sm"><i data-icon="graduation-cap" class="text-2xl"></i></span>
+                <div class="flex flex-wrap justify-end gap-2">
+                  <span class="tag tag-acid">2023 — sekarang</span>
+                  <span class="tag">S1</span>
+                </div>
+              </div>
+              <h3 class="mt-6 font-display text-2xl font-black uppercase leading-tight sm:text-3xl">Teknologi Informasi</h3>
+              <p class="mt-1 font-display text-base font-extrabold uppercase tracking-wide text-ink/70">Universitas Negeri Yogyakarta</p>
+              <p class="mt-4 flex-1 text-base font-semibold leading-relaxed text-ink/75">Fokus pada pengembangan web dan kecerdasan artifisial. Terbiasa mengerjakan proyek tim dengan Laravel, React, Astro, dan Python—mulai dari sistem informasi sampai eksperimen NLP.</p>
+              <div class="mt-6 flex flex-wrap gap-2">
+                <span class="chip">Web Development</span>
+                <span class="chip">AI / NLP</span>
+                <span class="chip">Proyek Tim</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="reveal h-full" style="--reveal-delay: 100ms" x-intersect:enter.once="$el.classList.add('reveal-visible')">
+            <article class="card-lift flex h-full flex-col border-4 border-ink bg-paper p-6 shadow-hard sm:p-8">
+              <div class="flex items-start justify-between gap-4">
+                <span class="grid h-14 w-14 place-items-center border-[3px] border-ink bg-coral shadow-hard-sm"><i data-icon="student" class="text-2xl"></i></span>
+                <div class="flex flex-wrap justify-end gap-2">
+                  <span class="tag">2020 — 2023</span>
+                  <span class="tag">MIPA</span>
+                </div>
+              </div>
+              <h3 class="mt-6 font-display text-2xl font-black uppercase leading-tight sm:text-3xl">SMA Negeri 1 Mlati</h3>
+              <p class="mt-1 font-display text-base font-extrabold uppercase tracking-wide text-ink/70">MIPA · Sleman, D.I. Yogyakarta</p>
+              <p class="mt-4 flex-1 text-base font-semibold leading-relaxed text-ink/75">Aktif di ROHIS (2021 — 2022) dan terlibat sebagai panitia Perlengkapan &amp; Dekorasi PENTASTIK #6 (2022)—mulai terbiasa bekerja dalam tim dan menyelesaikan hal teknis di balik acara.</p>
+              <div class="mt-6 flex flex-wrap gap-2">
+                <span class="chip">ROHIS</span>
+                <span class="chip">PENTASTIK #6</span>
+                <span class="chip">Kepanitiaan</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== TIMELINE ============================== -->
+    <section id="perjalanan" class="relative overflow-hidden border-b-4 border-ink bg-cream py-20 sm:py-24" aria-labelledby="journey-title">
+      <div class="pointer-events-none absolute inset-0 grid-lines opacity-70" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
+        <div class="reveal mx-auto max-w-3xl text-center" x-intersect:enter.once="$el.classList.add('reveal-visible')">
+          <span class="tag tag-acid"><i data-icon="clock-counter-clockwise"></i> Linimasa</span>
+          <h2 id="journey-title" class="headline display-section mt-5">Dari <span class="highlight-sky">organisasi</span> ke industri.</h2>
+          <p class="mt-5 text-base font-semibold leading-relaxed text-ink/70 sm:text-lg">Delapan momen, diurutkan dari yang paling baru. Klik studi kasus di momen praktik industri untuk melihat detail proyeknya.</p>
+        </div>
+
+        <div class="timeline mt-16 sm:mt-20">
+
+          <!-- 1 · Praktik Industri -->
+          <div class="timeline-item reveal reveal-left" x-intersect:enter.once="$el.classList.add('reveal-visible')">
+            <span class="timeline-dot" aria-hidden="true">2026</span>
+            <article class="card-lift mb-8 border-[3px] border-ink bg-paper p-6 shadow-hard-sm sm:p-7 md:text-right">
+              <div class="flex flex-wrap items-center gap-2.5 md:justify-end">
+                <span class="tag tag-acid">Praktik Industri</span>
+                <span class="tag">Okt — Des 2026</span>
+              </div>
+              <h3 class="mt-5 font-display text-xl font-black uppercase leading-tight sm:text-2xl">Sistem Rekrutmen &amp; Dukungan IT</h3>
+              <p class="mt-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-ink/60">Divisi IT · PT Mirota KSM · Yogyakarta (WFO)</p>
+              <p class="mt-3 text-sm font-semibold leading-relaxed text-ink/75 sm:text-base">Membangun ulang situs rekrutmen perusahaan dari CodeIgniter 3 ke Laravel 13—lengkap dengan tes online, hak akses berbasis peran (RBAC), dan enkripsi dokumen pelamar AES-256-GCM. Ikut merevitalisasi mirota.id serta mendukung kebutuhan teknis harian: perangkat, printer, jaringan, hingga CCTV.</p>
+              <div class="mt-5 flex flex-wrap gap-2 md:justify-end">
+                <span class="chip">Laravel 13</span>
+                <span class="chip">MySQL</span>
+                <span class="chip">RBAC</span>
+                <span class="chip">IT Support</span>
+              </div>
+              <a href="works.html#mirota" class="link-arrow mt-5 inline-flex min-h-[40px] items-center gap-2 font-display text-sm font-black uppercase tracking-wide underline decoration-2 underline-offset-4 hover:decoration-sky">
+                Lihat studi kasus <i data-icon="arrow-up-right" class="text-base"></i>
+              </a>
+            </article>
+          </div>
+
+          <!-- 2 · KKN -->
+          <div class="timeline-item reveal reveal-right" x-intersect:enter.once="$el.classList.add('reveal-visible')">
+            <span class="timeline-dot !bg-sky" aria-hidden="true">2026</span>
+            <article class="card-lift mb-8 border-[3px] border-ink bg-paper p-6 shadow-hard-sm sm:p-7">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="tag tag-sky">KKN</span>
+                <span class="tag">Jul — Sep 2026</span>
+              </div>
+              <h3 class="mt-5 font-display text-xl font-black uppercase leading-tight sm:text-2xl">Ketua Kelompok KKN M 30191</h3>
+              <p class="mt-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-ink/60">Universitas Negeri Yogyakarta</p>
+              <p class="mt-3 text-sm font-semibold leading-relaxed text-ink/75 sm:text-base">Memimpin tim dalam merancang dan menjalankan program kerja KKN, serta berkoordinasi dengan pemerintah desa agar program berjalan tepat sasaran.</p>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="chip">Kepemimpinan</span>
+                <span class="chip">Koordinasi</span>
+                <span class="chip">Pengabdian</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- 3 · Ketua Bidang 3 -->
+          <div class="timeline-item reveal reveal-left" x-intersect:enter.once="$el.classList.add('reveal-visible')">
+            <span class="timeline-dot !bg-coral" aria-hidden="true">2025</span>
+            <article class="card-lift mb-8 border-[3px] border-ink bg-paper p-6 shadow-hard-sm sm:p-7 md:text-right">
+              <div class="flex flex-wrap items-center gap-2.5 md:justify-end">
+                <span class="tag tag-coral">Organisasi</span>
+                <span class="tag">2025 — 2026</span>
+              </div>
+              <h3 class="mt-5 font-display text-xl font-black uppercase leading-tight sm:text-2xl">Ketua Bidang 3</h3>
+              <p class="mt-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-ink/60">HIMANIKA UNY</p>
+              <p class="mt-3 text-sm font-semibold leading-relaxed text-ink/75 sm:text-base">Memimpin dan mengoordinasikan program kerja bidang pengembangan organisasi dan hubungan eksternal.</p>
+              <div class="mt-5 flex flex-wrap gap-2 md:justify-end">
+                <span class="chip">Kepemimpinan</span>
+                <span class="chip">Pengembangan Organisasi</span>
+                <span class="chip">Hubungan Eksternal</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- 4 · Staff Jaringan Organisasi -->
+          <div class="timeline-item reveal reveal-right" x-intersect:enter.once="$el.classList.add('reveal-visible')">
+            <span class="timeline-dot !bg-paper" aria-hidden="true">2024</span>
+            <article class="card-lift mb-8 border-[3px] border-ink bg-paper p-6 shadow-hard-sm sm:p-7">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="tag">Organisasi</span>
+                <span class="tag">2024 — 2025</span>
+              </div>
+              <h3 class="mt-5 font-display text-xl font-black uppercase leading-tight sm:text-2xl">Staff Jaringan Organisasi</h3>
+              <p class="mt-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-ink/60">HIMANIKA UNY</p>
+              <p class="mt-3 text-sm font-semibold leading-relaxed text-ink/75 sm:text-base">Mengelola jaringan kerja sama antarorganisasi dan mendukung kegiatan hubungan kelembagaan.</p>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="chip">Relasi</span>
+                <span class="chip">Komunikasi</span>
+                <span class="chip">Kolaborasi</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- 5 · Kunjungan Industri -->
+          <div class="timeline-item reveal reveal-left" x-intersect:enter.once="$el.classList.add('reveal-visible')">
+            <span class="timeline-dot !bg-acid" aria-hidden="true">2024</span>
+            <article class="card-lift mb-8 border-[3px] border-ink bg-paper p-6 shadow-hard-sm sm:p-7 md:text-right">
+              <div class="flex flex-wrap items-center gap-2.5 md:justify-end">
+                <span class="tag tag-acid">Kepanitiaan</span>
+                <span class="tag">Jul — Sep 2024</span>
+              </div>
+              <h3 class="mt-5 font-display text-xl font-black uppercase leading-tight sm:text-2xl">Ketua Panitia Kunjungan Industri</h3>
+              <p class="mt-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-ink/60">HIMANIKA UNY</p>
+              <p class="mt-3 text-sm font-semibold leading-relaxed text-ink/75 sm:text-base">Menyusun kepanitiaan, proposal, dan persuratan resmi untuk kegiatan kunjungan industri. Menjalin kerja sama dengan Pandi ID, Jakarta Smart City, dan Badan Siber dan Sandi Negara (BSSN).</p>
+              <div class="mt-5 flex flex-wrap gap-2 md:justify-end">
+                <span class="chip">Proposal</span>
+                <span class="chip">Persuratan</span>
+                <span class="chip">Partnership</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- 6 · PRIME FEST 2024 -->
+          <div class="timeline-item reveal reveal-right" x-intersect:enter.once="$el.classList.add('reveal-visible')">
+            <span class="timeline-dot !bg-sky" aria-hidden="true">2024</span>
+            <article class="card-lift mb-8 border-[3px] border-ink bg-paper p-6 shadow-hard-sm sm:p-7">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="tag tag-sky">Kepanitiaan</span>
+                <span class="tag">Sep — Nov 2024</span>
+              </div>
+              <h3 class="mt-5 font-display text-xl font-black uppercase leading-tight sm:text-2xl">Panitia Acara · Konseptor &amp; LO</h3>
+              <p class="mt-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-ink/60">PRIME FEST 2024 · HIMANIKA UNY</p>
+              <p class="mt-3 text-sm font-semibold leading-relaxed text-ink/75 sm:text-base">Merancang rangkaian acara konser musik mahasiswa dan bertindak sebagai Liaison Officer untuk penampil tamu, sekaligus menjalin komunikasi dengan sponsor dan media partner.</p>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="chip">Konsep Acara</span>
+                <span class="chip">Liaison Officer</span>
+                <span class="chip">Sponsorship</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- 7 · PENTASTIK #6 -->
+          <div class="timeline-item reveal reveal-left" x-intersect:enter.once="$el.classList.add('reveal-visible')">
+            <span class="timeline-dot !bg-coral" aria-hidden="true">2022</span>
+            <article class="card-lift mb-8 border-[3px] border-ink bg-paper p-6 shadow-hard-sm sm:p-7 md:text-right">
+              <div class="flex flex-wrap items-center gap-2.5 md:justify-end">
+                <span class="tag tag-coral">Kepanitiaan</span>
+                <span class="tag">Jun — Agu 2022</span>
+              </div>
+              <h3 class="mt-5 font-display text-[1.05rem] font-black uppercase leading-tight min-[360px]:text-xl sm:text-2xl">Perlengkapan &amp; Dekorasi</h3>
+              <p class="mt-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-ink/60">PENTASTIK #6 · SMA Negeri 1 Mlati</p>
+              <p class="mt-3 text-sm font-semibold leading-relaxed text-ink/75 sm:text-base">Membuat artwork panggung, dekorasi panggung utama konser, dan menata area pameran Market Day pra-acara PENTASTIK #6.</p>
+              <div class="mt-5 flex flex-wrap gap-2 md:justify-end">
+                <span class="chip">Dekorasi</span>
+                <span class="chip">Artwork</span>
+                <span class="chip">Tim</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- 8 · ROHIS -->
+          <div class="timeline-item reveal reveal-right" x-intersect:enter.once="$el.classList.add('reveal-visible')">
+            <span class="timeline-dot !bg-paper" aria-hidden="true">2021</span>
+            <article class="card-lift mb-0 border-[3px] border-ink bg-paper p-6 shadow-hard-sm sm:p-7">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="tag">Organisasi</span>
+                <span class="tag">2021 — 2022</span>
+              </div>
+              <h3 class="mt-5 font-display text-xl font-black uppercase leading-tight sm:text-2xl">Staff ROHIS</h3>
+              <p class="mt-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-ink/60">SMA Negeri 1 Mlati</p>
+              <p class="mt-3 text-sm font-semibold leading-relaxed text-ink/75 sm:text-base">Mendukung kegiatan rohani dan sosial sekolah sebagai anggota aktif organisasi kerohanian Islam.</p>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="chip">Kegiatan Sekolah</span>
+                <span class="chip">Sosial</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CTA ============================== -->
+    <section class="relative overflow-hidden bg-ink py-16 text-paper sm:py-20" aria-labelledby="process-cta-title">
+      <div class="pointer-events-none absolute inset-0 grid-dots-paper opacity-[0.07]" aria-hidden="true"></div>
+      <i data-icon="asterisk" class="spin-slow pointer-events-none absolute -right-8 -top-8 text-[13rem] leading-none text-paper/[0.05]" aria-hidden="true"></i>
+      <div class="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div class="grid items-center gap-10 lg:grid-cols-12">
+          <div class="reveal-left lg:col-span-8" x-intersect:enter.once="$el.classList.add('reveal-visible')">
+            <span class="tag tag-acid"><i data-icon="handshake"></i> Langkah berikutnya</span>
+            <h2 id="process-cta-title" class="headline display-section mt-5">Cerita berikutnya <span class="text-outline-paper">bisa kita</span> <span class="highlight-acid !text-ink">tulis bersama.</span></h2>
+            <p class="mt-5 max-w-xl text-base font-semibold leading-relaxed text-paper/75 sm:text-lg">Saya masih terus belajar dan terbuka untuk proyek, magang, atau kolaborasi yang menantang. Kalau ada kesempatan yang cocok, saya senang mendengarnya.</p>
+          </div>
+          <div class="reveal-right flex flex-col gap-4 lg:col-span-4" style="--reveal-delay: 120ms" x-intersect:enter.once="$el.classList.add('reveal-visible')">
+            <a href="index.html#kontak" class="btn-press btn-press-acid inline-flex min-h-[56px] items-center justify-center gap-3 border-4 border-paper bg-acid px-7 py-4 font-display text-base font-black uppercase tracking-wide text-ink shadow-paper sm:text-lg">
+              Ajak ngobrol <i data-icon="paper-plane-tilt" class="text-xl"></i>
+            </a>
+            <a href="stack.html" class="btn-press btn-press-paper inline-flex min-h-[56px] items-center justify-center gap-3 border-4 border-paper bg-transparent px-7 py-4 font-display text-base font-black uppercase tracking-wide text-paper sm:text-lg">
+              Lihat stack saya <i data-icon="arrow-right" class="text-xl"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="border-t-4 border-ink bg-paper">
+    <div class="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-10">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <a href="index.html" class="group inline-flex items-center gap-3">
+            <span class="grid h-10 w-10 place-items-center border-[3px] border-ink bg-acid shadow-hard-sm transition-transform duration-500 group-hover:rotate-90">
+              <i data-icon="asterisk" class="text-[1.55rem]"></i>
+            </span>
+            <span class="font-display text-2xl font-black uppercase leading-none tracking-[-0.04em]">Farras<span class="text-coral">.</span></span>
+            <span class="sr-only"> — beranda</span>
+          </a>
+          <p class="mt-5 max-w-sm text-base font-semibold leading-relaxed text-ink/70">Mahasiswa Teknologi Informasi UNY yang suka mengubah masalah nyata menjadi web yang rapi, cepat, dan berguna.</p>
+          <div class="mt-5 inline-flex items-center gap-2 border-2 border-ink bg-paper px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em]">
+            <span class="h-2 w-2 border border-ink bg-acid" aria-hidden="true"></span> Sleman, D.I. Yogyakarta
+          </div>
+        </div>
+
+        <div class="lg:col-span-3">
+          <p class="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-ink/60">Jelajahi</p>
+          <ul class="mt-4 space-y-1 font-display text-sm font-extrabold uppercase tracking-wide">
+            <li><a href="index.html" class="inline-flex min-h-[38px] items-center gap-2 hover:underline hover:decoration-2 hover:underline-offset-4">Beranda</a></li>
+            <li><a href="works.html" class="inline-flex min-h-[38px] items-center gap-2 hover:underline hover:decoration-2 hover:underline-offset-4">Proyek</a></li>
+            <li><a href="stack.html" class="inline-flex min-h-[38px] items-center gap-2 hover:underline hover:decoration-2 hover:underline-offset-4">Stack</a></li>
+            <li><a href="process.html" class="inline-flex min-h-[38px] items-center gap-2 hover:underline hover:decoration-2 hover:underline-offset-4">Perjalanan</a></li>
+            <li><a href="index.html#kontak" class="inline-flex min-h-[38px] items-center gap-2 hover:underline hover:decoration-2 hover:underline-offset-4">Kontak</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-4">
+          <p class="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-ink/60">Terhubung</p>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <a href="mailto:farrasahmad2006@gmail.com" class="btn-press inline-flex min-h-[44px] items-center gap-2 border-[3px] border-ink bg-paper px-3 py-2 font-display text-xs font-extrabold uppercase tracking-wide shadow-hard-sm hover:bg-acid">
+              <i data-icon="envelope-simple" class="text-base"></i> Email
+            </a>
+            <a href="https://github.com/farrasjagongoding" target="_blank" rel="noopener noreferrer" class="btn-press inline-flex min-h-[44px] items-center gap-2 border-[3px] border-ink bg-paper px-3 py-2 font-display text-xs font-extrabold uppercase tracking-wide shadow-hard-sm hover:bg-sky">
+              <i data-icon="github-logo" class="text-base"></i> GitHub
+            </a>
+            <a href="https://youtube.com/@farrasahmad5706" target="_blank" rel="noopener noreferrer" class="btn-press inline-flex min-h-[44px] items-center gap-2 border-[3px] border-ink bg-paper px-3 py-2 font-display text-xs font-extrabold uppercase tracking-wide shadow-hard-sm hover:bg-coral">
+              <i data-icon="youtube-logo" class="text-base"></i> YouTube
+            </a>
+          </div>
+          <p class="mt-4 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-ink/60">Email: farrasahmad2006@gmail.com</p>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-col gap-3 border-t-2 border-ink/15 pt-6 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-ink/60 sm:flex-row sm:items-center sm:justify-between">
+        <p>© <span data-year>2026</span> Farras Ahmad Dany Fauzan. Dibuat dengan sengaja.</p>
+        <p>HTML · Tailwind CSS v4 · Alpine.js · Font Archivo &amp; Space Grotesk</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" x-show="$store.site.showTop" x-cloak x-transition.opacity @click="$store.site.toTop()" class="btn-press fixed bottom-5 right-5 z-40 grid h-12 w-12 place-items-center border-[3px] border-ink bg-acid shadow-acid sm:bottom-8 sm:right-8" aria-label="Kembali ke atas halaman">
+    <i data-icon="arrow-up" class="text-xl"></i>
+  </button>
+
+</body>
+</html>

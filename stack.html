@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stack &amp; Keahlian — Farras Ahmad | Web Developer &amp; AI Enthusiast</title>
+  <meta name="description" content="Stack yang benar-benar dipakai Farras Ahmad: Laravel, React, Astro, Tailwind CSS, Alpine.js, Python, FastAPI, NLP, TensorFlow, dan Sastrawi—lengkap dengan proyek tempatnya digunakan.">
+  <meta name="author" content="Farras Ahmad Dany Fauzan">
+  <meta name="theme-color" content="#FFE600">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Stack &amp; Keahlian — Farras Ahmad">
+  <meta property="og:description" content="Tanpa daftar panjang tanpa konteks. Setiap teknologi di sini punya jejak proyeknya.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body x-data class="bg-paper font-sans text-ink antialiased" :class="{ 'overflow-hidden': $store.site.mobileOpen }" @keydown.escape.window="$store.site.closeMenu()">
+
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[120] focus:border-[3px] focus:border-ink focus:bg-acid focus:px-4 focus:py-3 focus:font-display focus:text-sm focus:font-black focus:uppercase focus:shadow-hard-sm">Lewati ke konten utama</a>
+
+  <div class="scroll-progress" :style="`width: ${$store.site.progress}%`" aria-hidden="true"></div>
+
+  <!-- ============================== HEADER ============================== -->
+  <header class="sticky top-0 z-50 border-b-4 border-ink bg-paper">
+    <div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
+      <a href="index.html" class="group inline-flex items-center gap-3">
+        <span class="grid h-10 w-10 place-items-center border-[3px] border-ink bg-acid shadow-hard-sm transition-transform duration-500 group-hover:rotate-90">
+          <i data-icon="asterisk" class="text-[1.55rem]"></i>
+        </span>
+        <span class="flex flex-col leading-none">
+          <span class="font-display text-[1.35rem] font-black uppercase leading-none tracking-[-0.04em]">Farras<span class="text-coral">.</span></span>
+          <span class="mt-1 font-mono text-[9px] font-bold uppercase tracking-[0.22em] text-ink/60">Web &amp; AI</span>
+        </span>
+        <span class="sr-only"> — beranda</span>
+      </a>
+
+      <nav class="hidden items-center gap-7 lg:flex" aria-label="Navigasi utama">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="works.html" class="nav-link">Proyek</a>
+        <a href="stack.html" class="nav-link" aria-current="page">Stack</a>
+        <a href="process.html" class="nav-link">Perjalanan</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="index.html#kontak" class="btn-press hidden min-h-[44px] items-center gap-2 border-[3px] border-ink bg-acid px-4 py-2 font-display text-sm font-extrabold uppercase tracking-wide shadow-hard-sm sm:inline-flex">
+          Ngobrol <i data-icon="arrow-up-right" class="text-base"></i>
+        </a>
+        <button type="button" class="grid h-11 w-11 place-items-center border-[3px] border-ink bg-paper shadow-hard-sm lg:hidden" aria-controls="mobile-menu" :aria-expanded="$store.site.mobileOpen ? 'true' : 'false'" aria-label="Buka menu navigasi" @click="$store.site.mobileOpen = !$store.site.mobileOpen">
+          <span x-show="!$store.site.mobileOpen"><i data-icon="list" class="text-2xl"></i></span>
+          <span x-show="$store.site.mobileOpen" x-cloak><i data-icon="x" class="text-2xl"></i></span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="border-t-4 border-ink bg-paper lg:hidden" x-show="$store.site.mobileOpen" x-collapse x-cloak>
+      <nav class="mx-auto flex max-w-7xl flex-col px-5 py-3 sm:px-8" aria-label="Navigasi seluler">
+        <a href="index.html" class="flex min-h-[58px] items-center justify-between border-b-2 border-ink/15 px-3 font-display text-2xl font-black uppercase leading-none" @click="$store.site.mobileOpen = false">
+          <span><span class="mr-3 font-mono text-[11px] font-bold text-ink/60">01</span>Beranda</span>
+          <i data-icon="arrow-up-right" class="text-xl"></i>
+        </a>
+        <a href="works.html" class="flex min-h-[58px] items-center justify-between border-b-2 border-ink/15 px-3 font-display text-2xl font-black uppercase leading-none" @click="$store.site.mobileOpen = false">
+          <span><span class="mr-3 font-mono text-[11px] font-bold text-ink/60">02</span>Proyek</span>
+          <i data-icon="arrow-up-right" class="text-xl"></i>
+        </a>
+        <a href="stack.html" class="flex min-h-[58px] items-center justify-between border-b-2 border-ink/15 bg-acid px-3 font-display text-2xl font-black uppercase leading-none" aria-current="page" @click="$store.site.mobileOpen = false">
+          <span><span class="mr-3 font-mono text-[11px] font-bold text-ink/60">03</span>Stack</span>
+          <span class="border-2 border-ink bg-paper px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider">Di sini</span>
+        </a>
+        <a href="process.html" class="flex min-h-[58px] items-center justify-between border-b-2 border-ink/15 px-3 font-display text-2xl font-black uppercase leading-none" @click="$store.site.mobileOpen = false">
+          <span><span class="mr-3 font-mono text-[11px] font-bold text-ink/60">04</span>Perjalanan</span>
+          <i data-icon="arrow-up-right" class="text-xl"></i>
+        </a>
+        <a href="index.html#kontak" class="btn-press mt-4 mb-2 inline-flex min-h-[54px] items-center justify-center gap-2 border-[3px] border-ink bg-acid px-5 py-3 font-display text-lg font-black uppercase shadow-hard" @click="$store.site.mobileOpen = false">
+          Mulai ngobrol <i data-icon="paper-plane-tilt" class="text-xl"></i>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================== HERO ============================== -->
+    <section class="relative overflow-hidden border-b-4 border-ink bg-paper" aria-labelledby="stack-title">
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-24 grid-dots opacity-20" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -left-24 bottom-0 h-64 w-64 border-[3px] border-ink/10 rotate-12" aria-hidden="true"></div>
+      <i data-icon="asterisk" class="spin-slow pointer-events-none absolute -right-12 top-10 hidden text-[15rem] leading-none text-ink/[0.05] xl:block" aria-hidden="true"></i>
+
+      <div class="relative mx-auto max-w-7xl px-5 pb-16 pt-9 sm:px-8 sm:pb-20 sm:pt-11 lg:px-10 lg:pb-24 lg:pt-14">
+        <nav aria-label="Breadcrumb" class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-ink/60">
+          <ol class="flex flex-wrap items-center gap-2">
+            <li><a href="index.html" class="underline-offset-4 hover:text-ink hover:underline">Beranda</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="text-ink">Stack</li>
+          </ol>
+        </nav>
+
+        <div class="mt-7 grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+          <div class="lg:col-span-7">
+            <span class="tag tag-sky hero-rise"><i data-icon="terminal-window"></i> Stack &amp; keahlian</span>
+            <h1 id="stack-title" class="headline display-page mt-6 text-balance">
+              <span class="hero-rise block">Stack yang</span>
+              <span class="hero-rise block" style="--rise-delay: 90ms"><span class="highlight-acid">nyata</span> dipakai.</span>
+            </h1>
+            <p class="hero-rise mt-6 max-w-xl text-base font-semibold leading-relaxed text-ink/70 sm:text-lg" style="--rise-delay: 180ms">
+              Tanpa daftar panjang tanpa konteks. Setiap teknologi di halaman ini muncul di proyek, praktik industri, atau eksperimen yang bisa kamu telusuri—dan saya tulis apa adanya, termasuk yang masih saya perdalam.
+            </p>
+            <div class="hero-rise mt-8 flex flex-col gap-4 sm:flex-row" style="--rise-delay: 260ms">
+              <a href="#kelompok" class="btn-press inline-flex min-h-[54px] items-center justify-center gap-3 border-4 border-ink bg-acid px-6 py-3 font-display text-base font-black uppercase tracking-wide shadow-hard">
+                Lihat kelompok <i data-icon="arrow-down-right" class="text-xl"></i>
+              </a>
+              <a href="works.html" class="btn-press inline-flex min-h-[54px] items-center justify-center gap-3 border-4 border-ink bg-paper px-6 py-3 font-display text-base font-black uppercase tracking-wide shadow-hard">
+                <i data-icon="folder-open" class="text-xl"></i> Bukti di proyek
+              </a>
+            </div>
+          </div>
+
+          <!-- Terminal card -->
+          <div class="hero-zoom relative mx-auto w-full max-w-[28rem] px-2 pb-6 sm:px-0 lg:col-span-5" style="--rise-delay: 200ms">
+            <div class="rotate-[-1.5deg] border-4 border-ink bg-ink text-paper shadow-hard-xl transition-transform duration-500 hover:rotate-0">
+              <div class="window-bar !border-b-4 !border-paper/20">
+                <span class="truncate font-mono text-[10px] font-bold uppercase tracking-[0.16em]">~/stack --list</span>
+                <span class="window-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              </div>
+              <div class="p-5 font-mono text-[12px] leading-[1.75] sm:p-6 sm:text-[13px]" role="group" aria-label="Ringkasan stack Farras dalam format terminal">
+                <p><span class="text-coral">$</span> <span class="text-paper">whoami</span></p>
+                <p class="pl-3 text-acid">farras — S1 Teknologi Informasi, UNY</p>
+                <p class="mt-3"><span class="text-coral">$</span> <span class="text-paper">fokus</span></p>
+                <p class="pl-3 text-sky">web-development, ai-data</p>
+                <p class="mt-3"><span class="text-coral">$</span> <span class="text-paper">bahasa</span></p>
+                <p class="pl-3 text-paper/80">php · javascript · typescript · python · sql</p>
+                <p class="mt-3"><span class="text-coral">$</span> <span class="text-paper">web</span></p>
+                <p class="pl-3 text-paper/80">laravel · react · astro · tailwind · alpine</p>
+                <p class="mt-3"><span class="text-coral">$</span> <span class="text-paper">ai-data</span></p>
+                <p class="pl-3 text-paper/80">nlp · sastrawi · tensorflow · gemini</p>
+                <p class="mt-3"><span class="text-coral">$</span> <span class="blink inline-block h-3.5 w-2 translate-y-0.5 bg-acid" aria-hidden="true"></span></p>
+              </div>
+            </div>
+            <span class="sticker absolute -bottom-1 left-0 z-10 -rotate-2 bg-sky sm:-left-4">8 proyek · 2 bidang</span>
+            <i data-icon="sparkle" class="float-slow pointer-events-none absolute -right-5 top-4 hidden text-4xl text-ink drop-shadow-[3px_3px_0_#FFE600] sm:block" aria-hidden="true"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== KELOMPOK KEAHLIAN ============================== -->
+    <section id="kelompok" class="relative border-b-4 border-ink bg-cream py-20 sm:py-24" aria-labelledby="groups-title">
+      <div class="pointer-events-none absolute inset-0 grid-lines opacity-70" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div class="reveal max-w-3xl" x-intersect:enter.once="$el.classList.add('reveal-visible')">
+          <span class="tag tag-acid"><i data-icon="squares-four"></i> Kelompok keahlian</span>
+          <h2 id="groups-title" class="headline mt-5 text-[clamp(1.7rem,8.4vw,4.25rem)]">Dikelompokkan, <span class="text-outline">bukan ditumpuk.</span></h2>
+          <p class="mt-5 text-base font-semibold leading-relaxed text-ink/70 sm:text-lg">Enam kelompok, satu benang merah: teknologi dipilih karena kebutuhan proyek—bukan sekadar ikut tren.</p>
+        </div>
+
+        <div class="mt-14 grid gap-7 md:grid-cols-2 lg:gap-8">
+
+          <!-- 01 Bahasa & dasar -->
+          <div class="reveal h-full" x-intersect:enter.once="$el.classList.add('reveal-visible')">
+            <article class="card-lift flex h-full flex-col border-4 border-ink bg-paper p-6 shadow-hard sm:p-8">
+              <div class="flex items-start justify-between gap-4">
+                <span class="grid h-14 w-14 place-items-center border-[3px] border-ink bg-sky shadow-hard-sm"><i data-icon="code" class="text-2xl"></i></span>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-ink/60">01 / Bahasa &amp; dasar</span>
+              </div>
+              <h3 class="mt-6 font-display text-2xl font-black uppercase leading-none sm:text-3xl">Bahasa &amp; dasar</h3>
+              <p class="mt-3 text-base font-semibold leading-relaxed text-ink/70">Fondasi yang saya pakai di hampir semua proyek—dari halaman statis sampai pipeline data dan backend web.</p>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">PHP</span><span class="chip">SQL</span><span class="chip">Python</span>
+              </div>
+              <div class="mt-6 flex-1 border-t-2 border-ink/10 pt-4">
+                <p class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-ink/60">Terlihat di</p>
+                <ul class="mt-2.5 space-y-1.5 text-sm font-semibold leading-relaxed text-ink/75">
+                  <li class="flex gap-2"><i data-icon="arrow-bend-down-right" class="mt-0.5 shrink-0 text-base"></i><span><a href="works.html#focus" class="font-bold underline decoration-2 underline-offset-2 hover:decoration-sky">Focus in Flux</a> &amp; situs ini — HTML, CSS, JavaScript</span></li>
+                  <li class="flex gap-2"><i data-icon="arrow-bend-down-right" class="mt-0.5 shrink-0 text-base"></i><span><a href="works.html#nusalearn" class="font-bold underline decoration-2 underline-offset-2 hover:decoration-sky">NusaLearn</a> — TypeScript, React</span></li>
+                  <li class="flex gap-2"><i data-icon="arrow-bend-down-right" class="mt-0.5 shrink-0 text-base"></i><span><a href="works.html#mirota" class="font-bold underline decoration-2 underline-offset-2 hover:decoration-sky">Mirota</a> &amp; <a href="works.html#sil" class="font-bold underline decoration-2 underline-offset-2 hover:decoration-sky">SIL</a> — PHP &amp; SQL (MySQL)</span></li>
+                  <li class="flex gap-2"><i data-icon="arrow-bend-down-right" class="mt-0.5 shrink-0 text-base"></i><span><a href="works.html#jkn" class="font-bold underline decoration-2 underline-offset-2 hover:decoration-sky">JKN</a>, <a href="works.html#cekfakta" class="font-bold underline decoration-2 underline-offset-2 hover:decoration-sky">CekFakta</a>, <a href="works.html#mbg" class="font-bold underline decoration-2 underline-offset-2 hover:decoration-sky">MBG</a> — Python</span></li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <!-- 02 Frontend -->
+          <div class="reveal h-full" style="--reveal-delay: 90ms" x-intersect:enter.once="$el.classList.add('reveal-visible')">
+            <article class="card-lift flex h-full flex-col border-4 border-ink bg-paper p-6 shadow-hard sm:p-8">
+              <div class="flex items-start justify-between gap-4">
+                <span class="grid h-14 w-14 place-items-center border-[3px] border-ink bg-coral shadow-hard-sm"><i data-icon="monitor" class="text-2xl"></i></span>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-ink/60">02 / Frontend</span>
+              </div>
+              <h3 class="mt-6 font-display text-2xl font-black uppercase leading-none sm:text-3xl">Frontend &amp; antarmuka</h3>
+              <p class="mt-3 text-base font-semibold leading-relaxed text-ink/70">Menyusun tampilan yang responsif, mudah dipahami, dan tetap ringan—mulai dari komponen React sampai interaksi ringan dengan Alpine.</p>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="chip">React</span><span class="chip">Astro</span><span class="chip">Tailwind CSS</span><span class="chip">Alpine.js</span><span class="chip">Inertia.js</span><span class="chip">Bootstrap</span><span class="chip">Vue.js</span>
+              </div>
+              <div class="mt-6 flex-1 border-t-2 border-ink/10 pt-4">
+                <p class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-ink/60">Terlihat di</p>
+                <ul class="mt-2.5 space-y-1.5 text-sm font-semibold leading-relaxed text-ink/75">
+                  <li class="flex gap-2"><i data-icon="arrow-bend-down-right" class="mt-0.5 shrink-0 text-base"></i><span><a href="works.html#nusalearn" class="font-bold underline decoration-2 underline-offset-2 hover:decoration-sky">NusaLearn</a> — React, Inertia.js, Tailwind CSS</span></li>
+                  <li class="flex gap-2"><i data-icon="arrow-bend-down-right" class="mt-0.5 shrink-0 text-base"></i><span><a href="works.html#jkn" class="font-bold underline decoration-2 underline-offset-2 hover:decoration-sky">JKN Analytics</a> — Astro, Tailwind CSS</span></li>
+                  <li class="flex gap-2"><i data-icon="arrow-bend-down-right" class="mt-0.5 shrink-0 text-base"></i><span><a href="works.html#sil" class="font-bold underline decoration-2 underline-offset-2 hover:decoration-sky">SIL</a> &amp; situs ini — Alpine.js, Tailwind CSS</span></li>
+                  <li class="flex gap-2"><i data-icon="arrow-bend-down-right" class="mt-0.5 shrink-0 text-base"></i><span><a href="works.html#dashboard" class="font-bold underline decoration-2 underline-offset-2 hover:decoration-sky">Dashboard Sentimen</a> — React, Recharts, D3.js</span></li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <!-- 03 Backend & basis data -->
+          <div class="reveal h-full" style="--reveal-delay: 60ms" x-intersect:enter.once="$el.classList.add('reveal-visible')">
+            <article class="card-lift flex h-full flex-col border-4 border-ink bg-paper p-6 shadow-hard sm:p-8">
+              <div class="flex items-start justify-between gap-4">
+                <span class="grid h-14 w-14 place-items-center border-[3px] border-ink bg-acid shadow-hard-sm"><i data-icon="database" class="text-2xl"></i></span>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-ink/60">03 / Backend</span>
+              </div>
+              <h3 class="mt-6 font-display text-2xl font-black uppercase leading-none sm:text-3xl">Backend &amp; basis data</h3>
+              <p class="mt-3 text-base font-semibold leading-relaxed text-ink/70">Logika aplikasi, autentikasi, hak akses, dan struktur data—terutama di ekosistem Laravel dan layanan Python.</p>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="chip">Laravel 12 &amp; 13</span><span class="chip">FastAPI</span><span class="chip">REST API</span><span class="chip">MySQL</span><span class="chip">Laravel Breeze</span><span class="chip">Spatie Permission</span>
+              </div>
+              <div class="mt-6 flex-1 border-t-2 border-ink/10 pt-4">
+                <p class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-ink/60">Terlihat di</p>
+                <ul class="mt-2.5 space-y-1.5 text-sm font-semibold leading-relaxed text-ink/75">
+                  <li class="flex gap-2"><i data-icon="arrow-bend-down-right" class="mt-0.5 shrink-0 text-base"></i><span><a href="works.html#mirota" class="font-bold underline decoration-2 underline-offset-2 hover:decoration-sky">Sistem Rekrutmen Mirota</a> — Laravel 13, MySQL, RBAC</span></li>
+                  <li class="flex gap-2"><i data-icon="arrow-bend-down-right" class="mt-0.5 shrink-0 text-base"></i><span><a href="works.html#nusalearn" class="font-bold underline decoration-2 underline-offset-2 hover:decoration-sky">NusaLearn</a> — Laravel 12, Spatie Permission</span></li>
+                  <li class="flex gap-2"><i data-icon="arrow-bend-down-right" class="mt-0.5 shrink-0 text-base"></i><span><a href="works.html#sil" class="font-bold underline decoration-2 underline-offset-2 hover:decoration-sky">SIL</a> — Laravel 12, MySQL, Laravel Breeze</span></li>
+                  <li class="flex gap-2"><i data-icon="arrow-bend-down-right" class="mt-0.5 shrink-0 text-base"></i><span><a href="works.html#jkn" class="font-bold underline decoration-2 underline-offset-2 hover:decoration-sky">JKN Analytics</a> — FastAPI, REST API</span></li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <!-- 04 AI & Data -->
+          <div class="reveal h-full" style="--reveal-delay: 150ms" x-intersect:enter.once="$el.classList.add('reveal-visible')">
+            <article class="card-lift flex h-full flex-col border-4 border-ink bg-ink p-6 text-paper shadow-hard sm:p-8">
+              <div class="flex items-start justify-between gap-4">
+                <span class="grid h-14 w-14 place-items-center border-[3px] border-paper bg-sky text-ink shadow-paper-sm"><i data-icon="brain" class="text-2xl"></i></span>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-paper/50">04 / AI &amp; Data</span>
+              </div>
+              <h3 class="mt-6 font-display text-2xl font-black uppercase leading-none sm:text-3xl">AI &amp; data</h3>
+              <p class="mt-3 text-base font-semibold leading-relaxed text-paper/75">Mengolah teks Bahasa Indonesia, melabeli data, melatih dan membandingkan model, lalu menyajikannya dalam dashboard atau chatbot yang bisa dipakai.</p>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="chip !border-paper !bg-transparent !text-paper hover:!bg-acid hover:!text-ink">Python</span>
+                <span class="chip !border-paper !bg-transparent !text-paper hover:!bg-acid hover:!text-ink">NLP</span>
+                <span class="chip !border-paper !bg-transparent !text-paper hover:!bg-acid hover:!text-ink">Analisis Sentimen</span>
+                <span class="chip !border-paper !bg-transparent !text-paper hover:!bg-acid hover:!text-ink">Sastrawi</span>
+                <span class="chip !border-paper !bg-transparent !text-paper hover:!bg-acid hover:!text-ink">Scikit-learn</span>
+                <span class="chip !border-paper !bg-transparent !text-paper hover:!bg-acid hover:!text-ink">TensorFlow / Keras</span>
+                <span class="chip !border-paper !bg-transparent !text-paper hover:!bg-acid hover:!text-ink">Gemini API</span>
+                <span class="chip !border-paper !bg-transparent !text-paper hover:!bg-acid hover:!text-ink">Streamlit</span>
+                <span class="chip !border-paper !bg-transparent !text-paper hover:!bg-acid hover:!text-ink">Web Scraping</span>
+              </div>
+              <div class="mt-6 flex-1 border-t-2 border-paper/15 pt-4">
+                <p class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-paper/50">Terlihat di</p>
+                <ul class="mt-2.5 space-y-1.5 text-sm font-semibold leading-relaxed text-paper/80">
+                  <li class="flex gap-2"><i data-icon="arrow-bend-down-right" class="mt-0.5 shrink-0 text-base text-acid"></i><span><a href="works.html#jkn" class="font-bold text-paper underline decoration-2 underline-offset-2 hover:decoration-acid">JKN Analytics</a> — Sastrawi, SVM, LSTM, Logistic Regression, Gemini API</span></li>
+                  <li class="flex gap-2"><i data-icon="arrow-bend-down-right" class="mt-0.5 shrink-0 text-base text-acid"></i><span><a href="works.html#cekfakta" class="font-bold text-paper underline decoration-2 underline-offset-2 hover:decoration-acid">CekFakta.id</a> — web scraping, REST API, Streamlit</span></li>
+                  <li class="flex gap-2"><i data-icon="arrow-bend-down-right" class="mt-0.5 shrink-0 text-base text-acid"></i><span><a href="works.html#mbg" class="font-bold text-paper underline decoration-2 underline-offset-2 hover:decoration-acid">Analisis Sentimen MBG</a> — pelabelan manual, klasifikasi, evaluasi akurasi</span></li>
+                  <li class="flex gap-2"><i data-icon="arrow-bend-down-right" class="mt-0.5 shrink-0 text-base text-acid"></i><span><a href="works.html#dashboard" class="font-bold text-paper underline decoration-2 underline-offset-2 hover:decoration-acid">Dashboard Sentimen</a> — visualisasi hasil analisis sentimen</span></li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <!-- 05 Tools -->
+          <div class="reveal h-full" style="--reveal-delay: 60ms" x-intersect:enter.once="$el.classList.add('reveal-visible')">
+            <article class="card-lift flex h-full flex-col border-4 border-ink bg-paper p-6 shadow-hard sm:p-8">
+              <div class="flex items-start justify-between gap-4">
+                <span class="grid h-14 w-14 place-items-center border-[3px] border-ink bg-paper shadow-hard-sm"><i data-icon="wrench" class="text-2xl"></i></span>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-ink/60">05 / Tools</span>
+              </div>
+              <h3 class="mt-6 font-display text-2xl font-black uppercase leading-none sm:text-3xl">Tools &amp; lingkungan kerja</h3>
+              <p class="mt-3 text-base font-semibold leading-relaxed text-ink/70">Perangkat sehari-hari untuk menulis kode, mengelola versi, berkolaborasi, dan merilis karya.</p>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">GitLab</span><span class="chip">VS Code</span><span class="chip">Android Studio</span><span class="chip">Vercel</span>
+              </div>
+              <div class="mt-6 flex-1 border-t-2 border-ink/10 pt-4">
+                <p class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-ink/60">Terlihat di</p>
+                <ul class="mt-2.5 space-y-1.5 text-sm font-semibold leading-relaxed text-ink/75">
+                  <li class="flex gap-2"><i data-icon="arrow-bend-down-right" class="mt-0.5 shrink-0 text-base"></i><span><a href="https://github.com/farrasjagongoding" target="_blank" rel="noopener noreferrer" class="font-bold underline decoration-2 underline-offset-2 hover:decoration-sky">GitHub</a> — repositori publik proyek dan eksperimen</span></li>
+                  <li class="flex gap-2"><i data-icon="arrow-bend-down-right" class="mt-0.5 shrink-0 text-base"></i><span><a href="https://focus-in-flux.vercel.app" target="_blank" rel="noopener noreferrer" class="font-bold underline decoration-2 underline-offset-2 hover:decoration-sky">Vercel</a> — demo Focus in Flux</span></li>
+                  <li class="flex gap-2"><i data-icon="arrow-bend-down-right" class="mt-0.5 shrink-0 text-base"></i><span>Git &amp; GitLab — version control dan kerja tim</span></li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <!-- 06 Sedang diperdalam -->
+          <div class="reveal h-full" style="--reveal-delay: 150ms" x-intersect:enter.once="$el.classList.add('reveal-visible')">
+            <article class="card-lift flex h-full flex-col border-4 border-ink bg-acid p-6 shadow-hard sm:p-8">
+              <div class="flex items-start justify-between gap-4">
+                <span class="grid h-14 w-14 place-items-center border-[3px] border-ink bg-paper shadow-hard-sm"><i data-icon="target" class="text-2xl"></i></span>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-ink/60">06 / Sedang diperdalam</span>
+              </div>
+              <h3 class="mt-6 font-display text-2xl font-black uppercase leading-none sm:text-3xl">Yang sedang saya perdalam</h3>
+              <p class="mt-3 text-base font-semibold leading-relaxed text-ink/75">Jujur: tiga hal ini masih tahap belajar sambil mengerjakan—bukan klaim mahir.</p>
+              <ul class="mt-5 flex flex-1 flex-col gap-3">
+                <li class="border-[3px] border-ink bg-paper p-4 shadow-hard-sm">
+                  <p class="font-display text-base font-black uppercase leading-tight">Laravel 13 &amp; keamanan aplikasi</p>
+                  <p class="mt-1 text-sm font-semibold leading-relaxed text-ink/70">Menerapkan RBAC dan enkripsi dokumen pelamar (AES-256-GCM) di proyek <a href="works.html#mirota" class="font-bold underline decoration-2 underline-offset-2 hover:decoration-sky">Sistem Rekrutmen Mirota</a>.</p>
+                </li>
+                <li class="border-[3px] border-ink bg-paper p-4 shadow-hard-sm">
+                  <p class="font-display text-base font-black uppercase leading-tight">LLM yang berpijak pada data</p>
+                  <p class="mt-1 text-sm font-semibold leading-relaxed text-ink/70">Merancang chatbot Gemini yang menjawab berdasarkan konteks dasbor di <a href="works.html#jkn" class="font-bold underline decoration-2 underline-offset-2 hover:decoration-sky">JKN Analytics</a>.</p>
+                </li>
+                <li class="border-[3px] border-ink bg-paper p-4 shadow-hard-sm">
+                  <p class="font-display text-base font-black uppercase leading-tight">NLP Bahasa Indonesia</p>
+                  <p class="mt-1 text-sm font-semibold leading-relaxed text-ink/70">Preprocessing Sastrawi, pelabelan dataset manual, dan perbandingan model di <a href="works.html#jkn" class="font-bold underline decoration-2 underline-offset-2 hover:decoration-sky">JKN</a> serta <a href="works.html#mbg" class="font-bold underline decoration-2 underline-offset-2 hover:decoration-sky">MBG</a>.</p>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== PRINSIP ============================== -->
+    <section class="relative overflow-hidden border-b-4 border-ink bg-paper py-20 sm:py-24" aria-labelledby="principles-title">
+      <i data-icon="asterisk" class="spin-slow-reverse pointer-events-none absolute -right-10 top-10 hidden text-[12rem] leading-none text-ink/[0.04] lg:block" aria-hidden="true"></i>
+      <div class="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div class="reveal grid gap-8 lg:grid-cols-12 lg:items-end" x-intersect:enter.once="$el.classList.add('reveal-visible')">
+          <div class="lg:col-span-7">
+            <span class="tag tag-coral"><i data-icon="compass"></i> Prinsip kerja</span>
+            <h2 id="principles-title" class="headline display-section mt-5">Teknologi berganti. <span class="highlight-acid">Cara kerja</span> tetap.</h2>
+          </div>
+          <p class="text-base font-semibold leading-relaxed text-ink/70 sm:text-lg lg:col-span-5">Empat kebiasaan yang saya usahakan konsisten, dari proyek kuliah sampai pekerjaan industri.</p>
+        </div>
+
+        <div class="reveal mt-12 grid gap-5 md:grid-cols-2 lg:gap-6" x-intersect:enter.once="$el.classList.add('reveal-visible')">
+          <article class="card-lift border-[3px] border-ink bg-paper p-6 shadow-hard-sm sm:p-7">
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-ink/60">Prinsip 01</span>
+              <span class="grid h-10 w-10 place-items-center border-[3px] border-ink bg-sky shadow-hard-sm"><i data-icon="eye" class="text-lg"></i></span>
+            </div>
+            <h3 class="mt-5 font-display text-xl font-black uppercase leading-tight sm:text-2xl">Kode harus bisa dibaca orang lain</h3>
+            <p class="mt-2.5 text-sm font-semibold leading-relaxed text-ink/70 sm:text-base">Penamaan yang jelas, struktur yang konsisten, dan alur yang masuk akal—supaya bukan cuma saya yang paham saat membukanya lagi.</p>
+          </article>
+
+          <article class="card-lift border-[3px] border-ink bg-paper p-6 shadow-hard-sm sm:p-7">
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-ink/60">Prinsip 02</span>
+              <span class="grid h-10 w-10 place-items-center border-[3px] border-ink bg-coral shadow-hard-sm"><i data-icon="shield-check" class="text-lg"></i></span>
+            </div>
+            <h3 class="mt-5 font-display text-xl font-black uppercase leading-tight sm:text-2xl">Keamanan bukan tempelan</h3>
+            <p class="mt-2.5 text-sm font-semibold leading-relaxed text-ink/70 sm:text-base">Di Sistem Rekrutmen Mirota, akses dipisah per peran dan dokumen pelamar dienkripsi AES-256-GCM sebelum disimpan.</p>
+          </article>
+
+          <article class="card-lift border-[3px] border-ink bg-paper p-6 shadow-hard-sm sm:p-7">
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-ink/60">Prinsip 03</span>
+              <span class="grid h-10 w-10 place-items-center border-[3px] border-ink bg-acid shadow-hard-sm"><i data-icon="chart-line-up" class="text-lg"></i></span>
+            </div>
+            <h3 class="mt-5 font-display text-xl font-black uppercase leading-tight sm:text-2xl">Data dulu, opini kemudian</h3>
+            <p class="mt-2.5 text-sm font-semibold leading-relaxed text-ink/70 sm:text-base">Di eksperimen NLP, label yang rapi dan evaluasi akurasi lebih penting daripada demo yang terlihat meyakinkan.</p>
+          </article>
+
+          <article class="card-lift border-[3px] border-ink bg-paper p-6 shadow-hard-sm sm:p-7">
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-ink/60">Prinsip 04</span>
+              <span class="grid h-10 w-10 place-items-center border-[3px] border-ink bg-paper shadow-hard-sm"><i data-icon="chat-circle-dots" class="text-lg"></i></span>
+            </div>
+            <h3 class="mt-5 font-display text-xl font-black uppercase leading-tight sm:text-2xl">Tanya dulu sebelum mengasumsikan</h3>
+            <p class="mt-2.5 text-sm font-semibold leading-relaxed text-ink/70 sm:text-base">Kebutuhan pengguna jadi acuan sebelum memilih tools. Kalau ada yang belum jelas, lebih baik ditanyakan di awal.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CTA ============================== -->
+    <section class="relative overflow-hidden bg-sky py-16 sm:py-20" aria-labelledby="stack-cta-title">
+      <div class="pointer-events-none absolute inset-0 grid-dots opacity-15" aria-hidden="true"></div>
+      <i data-icon="sparkle" class="float-slow pointer-events-none absolute right-10 top-8 hidden text-4xl md:block" aria-hidden="true"></i>
+      <div class="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div class="reveal flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between" x-intersect:enter.once="$el.classList.add('reveal-visible')">
+          <div class="max-w-2xl">
+            <span class="tag"><i data-icon="handshake"></i> Kolaborasi</span>
+            <h2 id="stack-cta-title" class="headline display-section mt-5">Punya masalah yang cocok dengan stack ini?</h2>
+            <p class="mt-4 text-base font-semibold leading-relaxed text-ink/75 sm:text-lg">Ceritakan konteksnya. Kalau saya belum menguasai tools yang kamu butuhkan, saya akan bilang terus terang—dan kita cari jalan bersama.</p>
+          </div>
+          <div class="flex shrink-0 flex-col gap-4 sm:flex-row lg:flex-col">
+            <a href="index.html#kontak" class="btn-press inline-flex min-h-[56px] items-center justify-center gap-3 border-4 border-ink bg-acid px-7 py-4 font-display text-base font-black uppercase tracking-wide shadow-hard sm:text-lg">
+              Ngobrol soal proyek <i data-icon="paper-plane-tilt" class="text-xl"></i>
+            </a>
+            <a href="works.html" class="btn-press inline-flex min-h-[56px] items-center justify-center gap-3 border-4 border-ink bg-paper px-7 py-4 font-display text-base font-black uppercase tracking-wide shadow-hard sm:text-lg">
+              Lihat proyek dulu <i data-icon="arrow-right" class="text-xl"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="border-t-4 border-ink bg-paper">
+    <div class="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-10">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <a href="index.html" class="group inline-flex items-center gap-3">
+            <span class="grid h-10 w-10 place-items-center border-[3px] border-ink bg-acid shadow-hard-sm transition-transform duration-500 group-hover:rotate-90">
+              <i data-icon="asterisk" class="text-[1.55rem]"></i>
+            </span>
+            <span class="font-display text-2xl font-black uppercase leading-none tracking-[-0.04em]">Farras<span class="text-coral">.</span></span>
+            <span class="sr-only"> — beranda</span>
+          </a>
+          <p class="mt-5 max-w-sm text-base font-semibold leading-relaxed text-ink/70">Mahasiswa Teknologi Informasi UNY yang suka mengubah masalah nyata menjadi web yang rapi, cepat, dan berguna.</p>
+          <div class="mt-5 inline-flex items-center gap-2 border-2 border-ink bg-paper px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em]">
+            <span class="h-2 w-2 border border-ink bg-acid" aria-hidden="true"></span> Sleman, D.I. Yogyakarta
+          </div>
+        </div>
+
+        <div class="lg:col-span-3">
+          <p class="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-ink/60">Jelajahi</p>
+          <ul class="mt-4 space-y-1 font-display text-sm font-extrabold uppercase tracking-wide">
+            <li><a href="index.html" class="inline-flex min-h-[38px] items-center gap-2 hover:underline hover:decoration-2 hover:underline-offset-4">Beranda</a></li>
+            <li><a href="works.html" class="inline-flex min-h-[38px] items-center gap-2 hover:underline hover:decoration-2 hover:underline-offset-4">Proyek</a></li>
+            <li><a href="stack.html" class="inline-flex min-h-[38px] items-center gap-2 hover:underline hover:decoration-2 hover:underline-offset-4">Stack</a></li>
+            <li><a href="process.html" class="inline-flex min-h-[38px] items-center gap-2 hover:underline hover:decoration-2 hover:underline-offset-4">Perjalanan</a></li>
+            <li><a href="index.html#kontak" class="inline-flex min-h-[38px] items-center gap-2 hover:underline hover:decoration-2 hover:underline-offset-4">Kontak</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-4">
+          <p class="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-ink/60">Terhubung</p>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <a href="mailto:farrasahmad2006@gmail.com" class="btn-press inline-flex min-h-[44px] items-center gap-2 border-[3px] border-ink bg-paper px-3 py-2 font-display text-xs font-extrabold uppercase tracking-wide shadow-hard-sm hover:bg-acid">
+              <i data-icon="envelope-simple" class="text-base"></i> Email
+            </a>
+            <a href="https://github.com/farrasjagongoding" target="_blank" rel="noopener noreferrer" class="btn-press inline-flex min-h-[44px] items-center gap-2 border-[3px] border-ink bg-paper px-3 py-2 font-display text-xs font-extrabold uppercase tracking-wide shadow-hard-sm hover:bg-sky">
+              <i data-icon="github-logo" class="text-base"></i> GitHub
+            </a>
+            <a href="https://youtube.com/@farrasahmad5706" target="_blank" rel="noopener noreferrer" class="btn-press inline-flex min-h-[44px] items-center gap-2 border-[3px] border-ink bg-paper px-3 py-2 font-display text-xs font-extrabold uppercase tracking-wide shadow-hard-sm hover:bg-coral">
+              <i data-icon="youtube-logo" class="text-base"></i> YouTube
+            </a>
+          </div>
+          <p class="mt-4 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-ink/60">Email: farrasahmad2006@gmail.com</p>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-col gap-3 border-t-2 border-ink/15 pt-6 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-ink/60 sm:flex-row sm:items-center sm:justify-between">
+        <p>© <span data-year>2026</span> Farras Ahmad Dany Fauzan. Dibuat dengan sengaja.</p>
+        <p>HTML · Tailwind CSS v4 · Alpine.js · Font Archivo &amp; Space Grotesk</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" x-show="$store.site.showTop" x-cloak x-transition.opacity @click="$store.site.toTop()" class="btn-press fixed bottom-5 right-5 z-40 grid h-12 w-12 place-items-center border-[3px] border-ink bg-acid shadow-acid sm:bottom-8 sm:right-8" aria-label="Kembali ke atas halaman">
+    <i data-icon="arrow-up" class="text-xl"></i>
+  </button>
+
+</body>
+</html>
