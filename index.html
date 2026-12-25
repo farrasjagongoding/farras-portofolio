@@ -694,7 +694,7 @@
       <div class="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div class="grid gap-12 lg:grid-cols-12 lg:gap-10">
 
-          <div class="reveal-left lg:col-span-6" x-intersect:enter.once="$el.classList.add('reveal-visible')">
+          <div class="reveal reveal-left lg:col-span-6" x-intersect:enter.once="$el.classList.add('reveal-visible')">
             <span class="tag tag-acid"><i data-icon="paper-plane-tilt"></i> Kontak</span>
             <h2 id="contact-title" class="headline display-section mt-6">Punya ide?<br><span class="text-outline-paper">Mari</span> <span class="highlight-acid !text-ink">ngobrol.</span></h2>
             <p class="mt-6 max-w-xl text-base font-semibold leading-relaxed text-paper/75 sm:text-lg">Terbuka untuk proyek freelance, kolaborasi, atau diskusi seputar web dan AI. Ceritakan kebutuhanmu—saya akan balas secepat yang saya bisa.</p>
@@ -734,19 +734,26 @@
             </div>
           </div>
 
-          <div class="reveal-right lg:col-span-6" style="--reveal-delay: 120ms" x-intersect:enter.once="$el.classList.add('reveal-visible')">
+          <div class="reveal reveal-right lg:col-span-6" style="--reveal-delay: 120ms" x-intersect:enter.once="$el.classList.add('reveal-visible')">
             <div class="relative sm:px-2">
               <div class="absolute -right-2 -top-2 hidden h-full w-full border-4 border-paper sm:block" aria-hidden="true"></div>
               <div class="relative border-4 border-paper bg-paper p-5 text-ink shadow-paper sm:p-8" x-data="contactForm()">
                 <div class="flex items-start justify-between gap-4 border-b-2 border-ink/10 pb-4">
                   <div>
                     <h3 class="font-display text-2xl font-black uppercase leading-none">Kirim pesan</h3>
-                    <p class="mt-2 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-ink/60">// form ini membuka aplikasi emailmu</p>
+                    <p class="mt-2 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-ink/60" x-text="direct ? '// pesan dikirim langsung ke email Farras' : '// form ini membuka aplikasi emailmu'">// form ini membuka aplikasi emailmu</p>
                   </div>
                   <span class="grid h-11 w-11 shrink-0 place-items-center border-[3px] border-ink bg-acid shadow-hard-sm"><i data-icon="paper-plane-tilt" class="text-xl"></i></span>
                 </div>
 
-                <form class="mt-6 space-y-5" action="mailto:farrasahmad2006@gmail.com" method="post" enctype="text/plain" @submit.prevent="submit()" novalidate>
+                <!--
+                  Mode kirim email:
+                  - data-web3forms-key kosong  -> tombol membuka aplikasi email pengguna (mailto:).
+                  - data-web3forms-key diisi access key gratis dari https://web3forms.com
+                    (daftarkan email farrasahmad2006@gmail.com) -> pesan terkirim langsung dari situs.
+                -->
+                <form class="mt-6 space-y-5" action="mailto:farrasahmad2006@gmail.com" method="post" enctype="text/plain" x-ref="form" data-web3forms-key="" @submit.prevent="submit()" novalidate>
+                  <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" aria-hidden="true" x-model="botcheck">
                   <noscript>
                     <p class="border-l-4 border-coral bg-blush px-3 py-2 text-sm font-semibold leading-relaxed text-ink">JavaScript nonaktif. Formulir tetap bisa dikirim lewat aplikasi email, atau tulis langsung ke <a href="mailto:farrasahmad2006@gmail.com" class="font-bold underline decoration-2 underline-offset-2">farrasahmad2006@gmail.com</a>.</p>
                   </noscript>
@@ -774,15 +781,25 @@
                     <p id="contact-message-error" class="mt-2 inline-block border-l-4 border-coral bg-blush px-2 py-1 font-mono text-[11px] font-bold text-ink" x-show="attempted && errors.message" x-text="errors.message" x-cloak></p>
                   </div>
 
-                  <button type="submit" class="btn-press inline-flex min-h-[58px] w-full items-center justify-center gap-3 border-4 border-ink bg-acid px-6 py-4 font-display text-base font-black uppercase tracking-wide shadow-hard sm:text-lg">
-                    Buka aplikasi email <i data-icon="paper-plane-tilt" class="text-xl"></i>
+                  <button type="submit" class="btn-press inline-flex min-h-[58px] w-full items-center justify-center gap-3 border-4 border-ink bg-acid px-6 py-4 font-display text-base font-black uppercase tracking-wide shadow-hard disabled:cursor-wait disabled:opacity-70 sm:text-lg" :disabled="sending">
+                    <span x-text="sending ? 'Mengirim…' : (direct ? 'Kirim pesan' : 'Buka aplikasi email')">Buka aplikasi email</span> <i data-icon="paper-plane-tilt" class="text-xl"></i>
                   </button>
 
-                  <p class="text-center font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-ink/60">Tidak ada data yang disimpan di situs ini.</p>
+                  <p class="text-center font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-ink/60" x-text="direct ? 'Dikirim lewat Web3Forms · tidak disimpan di situs ini' : 'Tidak ada data yang disimpan di situs ini'">Tidak ada data yang disimpan di situs ini</p>
 
                   <div x-show="opened" x-cloak x-transition class="border-[3px] border-ink bg-mist p-4 shadow-hard-sm" role="status" aria-live="polite">
                     <p class="font-display text-base font-black uppercase">Aplikasi email sedang dibuka…</p>
-                    <p class="mt-1.5 text-sm font-semibold leading-relaxed text-ink/70">Kalau tidak ada yang terbuka, <a :href="mailtoHref" x-ref="fallback" class="font-bold underline decoration-2 underline-offset-2 hover:decoration-sky">klik di sini untuk membuka email secara manual</a> atau salin email di samping.</p>
+                    <p class="mt-1.5 text-sm font-semibold leading-relaxed text-ink/70">Kalau tidak ada yang terbuka, <a :href="mailtoHref" x-ref="fallback" class="font-bold underline decoration-2 underline-offset-2 hover:decoration-sky">klik di sini untuk membuka email secara manual</a> atau salin email lewat tombol Salin email.</p>
+                  </div>
+
+                  <div x-show="sent" x-cloak x-transition class="border-[3px] border-ink bg-acid p-4 shadow-hard-sm" role="status" aria-live="polite" tabindex="-1" x-ref="sentPanel">
+                    <p class="font-display text-base font-black uppercase">Pesan terkirim!</p>
+                    <p class="mt-1.5 text-sm font-semibold leading-relaxed text-ink/80">Terima kasih, <span x-text="senderName"></span>. Pesanmu sudah masuk ke email saya—saya akan membalas secepatnya.</p>
+                  </div>
+
+                  <div x-show="failed" x-cloak x-transition class="border-[3px] border-ink bg-blush p-4 shadow-hard-sm" role="alert" tabindex="-1" x-ref="failPanel">
+                    <p class="font-display text-base font-black uppercase">Pesan belum terkirim</p>
+                    <p class="mt-1.5 text-sm font-semibold leading-relaxed text-ink/80"><span x-text="failureMessage"></span> Coba lagi sebentar, atau <a :href="mailtoHref" class="font-bold underline decoration-2 underline-offset-2 hover:decoration-sky">kirim lewat aplikasi email</a>.</p>
                   </div>
                 </form>
               </div>

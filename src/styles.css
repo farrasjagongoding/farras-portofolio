@@ -732,15 +732,15 @@
   transition-delay: var(--reveal-delay, 0ms);
 }
 
-.js .reveal-left {
+.js .reveal.reveal-left {
   translate: -32px 0;
 }
 
-.js .reveal-right {
+.js .reveal.reveal-right {
   translate: 32px 0;
 }
 
-.js .reveal-scale {
+.js .reveal.reveal-scale {
   translate: 0 18px;
   scale: 0.94;
 }

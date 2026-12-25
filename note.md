@@ -39,6 +39,7 @@ Aturan praktis: coral, acid, dan sky dipakai sebagai **latar** dengan teks `ink`
 - **Chip** (`chip`): label teknologi bergaris 2px; di kartu gelap memakai varian transparan ber-border putih dan hover acid.
 - **Mockup proyek**: jendela browser tiruan berbasis HTML/CSS (`.mockup`, `.mockup-bar`, `.mockup-body`), bukan gambar. Seluruh mockup dekoratif diberi `aria-hidden="true"` dan teks ilustratifnya tidak mengklaim metrik nyata.
 - **Kartu proyek**: `.project-card` dengan tautan stretched (`absolute inset-0`) dan `@click.prevent="openProject('slug')"`; modal detail memakai `role="dialog"`, `aria-modal`, focus trap, Esc, dan sinkronisasi hash `#slug`.
+- **Form kontak**: `contactForm()` di `src/app.js`. Mode `mailto:` (default, `data-web3forms-key` kosong) atau kirim langsung via Web3Forms (isi access key di atribut `data-web3forms-key` pada `<form>` di `index.html`); sukses/gagal tampil di panel `role="status"`/`role="alert"` yang difokuskan setelah terlihat (`focusWhenReady`).
 - **Header**: sticky 72px, wordmark "Farras." + kotak acid dengan ikon asterisk, tautan nav `.nav-link` dengan underline sky untuk `aria-current="page"`, CTA "Ngobrol", menu seluler lipat (`x-collapse`) dengan badge "Di sini".
 - **Footer**: wordmark, ringkasan singkat, lokasi (kota/provinsi saja), tautan navigasi, Email/GitHub/YouTube, kredit "Dibuat dengan sengaja."
 - **Linimasa**: `.timeline` dengan garis vertikal `::before` dan `.timeline-item` bergantian kiri/kanan (≥768px); setiap item wajib berupa wrapper `.timeline-item` agar selektor `:nth-child(even)` tetap benar, dengan `reveal` di wrapper dan `card-lift` di kartu dalam.
@@ -46,7 +47,7 @@ Aturan praktis: coral, acid, dan sky dipakai sebagai **latar** dengan teks `ink`
 ## Gerak / animasi
 
 - **Hero**: `.hero-rise` (fade + naik 28px, 0.85s, stagger via `--rise-delay`) dan `.hero-zoom` (fade + scale 0.92→1, 0.9s).
-- **Scroll reveal**: elemen `.reveal`, `.reveal-left`, `.reveal-right`, `.reveal-scale` mulai tersembunyi hanya jika `<html>` punya class `js`; Alpine `x-intersect:enter.once` menambahkan `.reveal-visible`. Tanpa JavaScript konten tetap terlihat.
+- **Scroll reveal**: elemen `.reveal`, `.reveal-left`, `.reveal-right`, `.reveal-scale` mulai tersembunyi hanya jika `<html>` punya class `js`; Alpine `x-intersect:enter.once` menambahkan `.reveal-visible`. Tanpa JavaScript konten tetap terlihat. **Varian arah wajib dipasang bersama kelas dasar `reveal`** (mis. `class="reveal reveal-left"`) — selektor CSS-nya `.js .reveal.reveal-left`, jadi varian tanpa `reveal` tidak akan pernah bergeser/menghilang.
 - **Marquee**: `.marquee` translateX 0→-50%, 34s default, duplikat grup diberi `aria-hidden="true"`; berhenti saat hover/focus.
 - **Mikro**: `.float-slow`, `.float-slower`, `.spin-slow`, `.spin-slow-reverse`, `.bob-tilt`, `.blink`, `.arrow-bounce`, `.wave-bar`, `.stamp-in`, `.bar-grow`, `.wiggle-hover`.
 - **Scroll progress**: bar 4px acid di atas halaman, lebarnya diatur store Alpine `site.progress`.

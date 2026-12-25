@@ -80,6 +80,8 @@ async function revealAll(page) {
     check(`${p} no horizontal overflow @1440`, await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `scrollWidth ${await page.evaluate(() => document.documentElement.scrollWidth)}`);
     const over1440 = await textOverflows(page);
     check(`${p} no text box overflow @1440`, over1440.length === 0, over1440.join(' | '));
+    const orphanReveals = await page.evaluate(() => [...document.querySelectorAll('.reveal-left, .reveal-right, .reveal-scale')].filter((el) => !el.classList.contains('reveal')).length);
+    check(`${p} no reveal-* without base .reveal class`, orphanReveals === 0, `${orphanReveals} element(s) would stay shifted`);
     check(`${p} no console/network errors`, errors.length === 0, errors.join(' | '));
     errors.length = 0;
   }
@@ -95,6 +97,12 @@ async function revealAll(page) {
   await page.waitForTimeout(300);
   await page.screenshot({ path: path.join(OUT, 'home-desktop-top.png') });
   await page.screenshot({ path: path.join(OUT, 'home-desktop-full.png'), fullPage: true });
+  const contactBoxDesktop = await page.evaluate(() => {
+    const sec = document.querySelector('#kontak');
+    const rects = [...sec.querySelectorAll('h2, p, a[href^="mailto"], button, form')].map((el) => el.getBoundingClientRect());
+    return { left: Math.min(...rects.map((r) => r.left)), right: Math.max(...rects.map((r) => r.right)), vw: window.innerWidth };
+  });
+  check('home: contact content sits inside viewport @1440', contactBoxDesktop.left >= -1 && contactBoxDesktop.right <= contactBoxDesktop.vw + 1, JSON.stringify(contactBoxDesktop));
 
   // copy email
   await page.locator('#kontak').scrollIntoViewIfNeeded();
@@ -126,6 +134,50 @@ async function revealAll(page) {
   check('home: valid form shows fallback panel', fallbackVisible);
   const fallbackHref = await page.locator('a[x-ref="fallback"]').getAttribute('href');
   check('home: mailto href encodes form data', fallbackHref?.startsWith('mailto:farrasahmad2006@gmail.com?subject=') && fallbackHref.includes(encodeURIComponent('Rani')), fallbackHref || '');
+
+  // direct email mode (Web3Forms) — API diintersep agar tidak ada email sungguhan yang terkirim
+  await page.evaluate(() => {
+    Alpine.$data(document.querySelector('[x-data^="contactForm"]')).accessKey = 'qa-test-key';
+  });
+  let payload = null;
+  let apiMode = 'ok';
+  const web3Cors = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'POST, OPTIONS', 'access-control-allow-headers': 'content-type, accept' };
+  await page.route(/api\.web3forms\.com/, async (route) => {
+    const req = route.request();
+    if (req.method() === 'OPTIONS') {
+      await route.fulfill({ status: 204, headers: web3Cors });
+      return;
+    }
+    payload = JSON.parse(req.postData() || '{}');
+    const body = apiMode === 'ok' ? { success: true, message: 'Email sent' } : { success: false, message: 'Invalid access key' };
+    await route.fulfill({ status: apiMode === 'ok' ? 200 : 422, headers: { ...web3Cors, 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  });
+  const submitBtn = page.locator('#kontak button[type="submit"]');
+  await page.waitForTimeout(150);
+  check('home: direct mode relabels submit button', (await submitBtn.innerText()).replace(/\s+/g, ' ').trim().toLowerCase() === 'kirim pesan', await submitBtn.innerText());
+  await page.fill('#contact-subject', 'Kolaborasi website');
+  await submitBtn.click();
+  await page.locator('[x-ref="sentPanel"]').waitFor({ state: 'visible', timeout: 4000 }).catch(() => {});
+  await page.waitForTimeout(200);
+  check('home: direct mode POSTs form data to Web3Forms', !!payload && payload.access_key === 'qa-test-key' && payload.name === 'Rani' && payload.email === 'rani@example.com' && payload.subject === 'Kolaborasi website' && payload.replyto === 'rani@example.com' && payload.message.includes('diskusi proyek website'), JSON.stringify(payload));
+  check('home: direct mode shows success panel and moves focus to it', (await page.locator('[x-ref="sentPanel"]').isVisible()) && (await page.evaluate(() => document.activeElement?.getAttribute('x-ref'))) === 'sentPanel', JSON.stringify(await page.evaluate(() => ({ active: document.activeElement?.getAttribute('x-ref') || document.activeElement?.tagName }))));
+  check('home: direct mode clears fields after success', (await page.inputValue('#contact-name')) === '' && (await page.inputValue('#contact-email')) === '' && (await page.inputValue('#contact-message')) === '');
+  check('home: direct mode hides mailto panel on success', !(await page.locator('a[x-ref="fallback"]').isVisible()));
+  apiMode = 'fail';
+  await page.fill('#contact-name', 'Rani');
+  await page.fill('#contact-email', 'rani@example.com');
+  await page.fill('#contact-message', 'Coba kirim ulang pesan yang tadi gagal.');
+  await submitBtn.click();
+  await page.locator('[x-ref="failPanel"]').waitFor({ state: 'visible', timeout: 4000 }).catch(() => {});
+  await page.waitForTimeout(200);
+  check('home: direct mode error shows failure reason + mailto fallback', (await page.locator('[x-ref="failPanel"]').isVisible()) && (await page.locator('[x-ref="failPanel"]').innerText()).includes('Invalid access key') && ((await page.locator('[x-ref="failPanel"] a').getAttribute('href')) || '').startsWith('mailto:farrasahmad2006@gmail.com'));
+  check('home: direct mode error keeps typed fields', (await page.inputValue('#contact-name')) === 'Rani' && (await page.inputValue('#contact-message')).includes('Coba kirim ulang'));
+  await page.unroute(/api\.web3forms\.com/);
+  await page.evaluate(() => {
+    const data = Alpine.$data(document.querySelector('[x-data^="contactForm"]'));
+    data.accessKey = '';
+    data.reset();
+  });
 
   // scroll progress & back-to-top
   await page.evaluate(() => window.scrollTo(0, 900));
@@ -248,6 +300,17 @@ async function revealAll(page) {
   check('mobile: Esc closes menu', (await menuBtn.getAttribute('aria-expanded')) === 'false');
   await revealAll(page);
   await page.screenshot({ path: path.join(OUT, 'home-mobile-full.png'), fullPage: true });
+  const contactBoxMobile = await page.evaluate(() => {
+    const sec = document.querySelector('#kontak');
+    const rects = [...sec.querySelectorAll('h2, p, a[href^="mailto"], button, form')].map((el) => el.getBoundingClientRect());
+    return { left: Math.round(Math.min(...rects.map((r) => r.left))), right: Math.round(Math.max(...rects.map((r) => r.right))), vw: window.innerWidth };
+  });
+  check('mobile: contact content sits inside viewport (no clipped heading/buttons)', contactBoxMobile.left >= -1 && contactBoxMobile.right <= contactBoxMobile.vw + 1, JSON.stringify(contactBoxMobile));
+  const contactReveals = await page.evaluate(() => [...document.querySelectorAll('#kontak .reveal')].map((el) => ({ visible: el.classList.contains('reveal-visible'), translate: getComputedStyle(el).translate, opacity: getComputedStyle(el).opacity })));
+  check('mobile: contact reveal blocks finish at translate 0 / opacity 1', contactReveals.length === 2 && contactReveals.every((r) => r.visible && (r.translate === 'none' || r.translate === '0px') && r.opacity === '1'), JSON.stringify(contactReveals));
+  await page.locator('#kontak').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: path.join(OUT, 'home-mobile-contact.png') });
 
   await page.goto(`${BASE}/works.html`, { waitUntil: 'load' });
   await page.waitForTimeout(350);

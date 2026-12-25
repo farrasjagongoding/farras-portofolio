@@ -280,8 +280,25 @@ document.addEventListener('alpine:init', () => {
     email: '',
     subject: '',
     message: '',
+    botcheck: '',
     attempted: false,
     opened: false,
+    sending: false,
+    sent: false,
+    failed: false,
+    failureMessage: '',
+    senderName: '',
+    accessKey: '',
+
+    init() {
+      this.accessKey = (this.$refs.form?.dataset.web3formsKey || '').trim();
+    },
+
+    // true = kirim langsung lewat Web3Forms (butuh access key di data-web3forms-key)
+    // false = fallback membuka aplikasi email lewat mailto:
+    get direct() {
+      return this.accessKey.length > 0;
+    },
 
     get errors() {
       const errors = {};
@@ -293,8 +310,11 @@ document.addEventListener('alpine:init', () => {
       return errors;
     },
 
+    get effectiveSubject() {
+      return this.subject.trim() || `Kolaborasi dari situs portofolio — ${this.name.trim() || 'Tanpa nama'}`;
+    },
+
     get mailtoHref() {
-      const subject = this.subject.trim() || `Kolaborasi dari situs portofolio — ${this.name.trim() || 'Tanpa nama'}`;
       const body = [
         `Halo Farras,`,
         '',
@@ -304,22 +324,86 @@ document.addEventListener('alpine:init', () => {
         `Nama: ${this.name.trim()}`,
         `Email: ${this.email.trim()}`,
       ].join('\n');
-      return `mailto:farrasahmad2006@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      return `mailto:farrasahmad2006@gmail.com?subject=${encodeURIComponent(this.effectiveSubject)}&body=${encodeURIComponent(body)}`;
     },
 
     async submit() {
       this.attempted = true;
       this.opened = false;
+      this.sent = false;
+      this.failed = false;
       if (Object.keys(this.errors).length > 0) {
         await this.$nextTick();
         const firstInvalid = this.$root.querySelector('[aria-invalid="true"]');
         firstInvalid?.focus();
         return;
       }
-      this.opened = true;
-      window.location.href = this.mailtoHref;
-      await this.$nextTick();
-      this.$refs.fallback?.focus();
+
+      // Mode fallback (tanpa access key): buka aplikasi email pengguna.
+      if (!this.direct) {
+        this.opened = true;
+        window.location.href = this.mailtoHref;
+        await this.$nextTick();
+        this.focusWhenReady('fallback');
+        return;
+      }
+
+      if (this.sending) return;
+      this.sending = true;
+      this.failureMessage = '';
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: this.accessKey,
+            name: this.name.trim(),
+            email: this.email.trim(),
+            subject: this.effectiveSubject,
+            message: this.message.trim(),
+            replyto: this.email.trim(),
+            from_name: 'Situs Portofolio Farras',
+            botcheck: this.botcheck ? 'true' : '',
+          }),
+        });
+        let data = null;
+        try {
+          data = await res.json();
+        } catch {
+          // Respons bukan JSON (mis. halaman error jaringan) — ditangani lewat status HTTP.
+        }
+        if (!res.ok || !data?.success) {
+          throw new Error(data?.message || `Permintaan gagal (HTTP ${res.status}).`);
+        }
+        this.senderName = this.name.trim();
+        this.sent = true;
+        this.name = '';
+        this.email = '';
+        this.subject = '';
+        this.message = '';
+        this.botcheck = '';
+        this.attempted = false;
+        await this.$nextTick();
+        this.focusWhenReady('sentPanel');
+      } catch (err) {
+        this.failed = true;
+        this.failureMessage = err instanceof Error ? err.message : 'Terjadi kesalahan saat mengirim.';
+        await this.$nextTick();
+        this.focusWhenReady('failPanel');
+      } finally {
+        this.sending = false;
+      }
+    },
+
+    // Panel status muncul lewat x-show + x-transition; fokuskan setelah benar-benar tampil agar
+    // fokus tidak tertinggal di panel lama yang sedang disembunyikan (yang bisa jatuh ke <body>).
+    focusWhenReady(refName, tries = 15) {
+      const el = this.$refs[refName];
+      if (el && el.getClientRects().length > 0) {
+        el.focus();
+        if (document.activeElement === el) return;
+      }
+      if (tries > 0) requestAnimationFrame(() => this.focusWhenReady(refName, tries - 1));
     },
 
     reset() {
@@ -327,8 +411,12 @@ document.addEventListener('alpine:init', () => {
       this.email = '';
       this.subject = '';
       this.message = '';
+      this.botcheck = '';
       this.attempted = false;
       this.opened = false;
+      this.sent = false;
+      this.failed = false;
+      this.failureMessage = '';
     },
   }));
 
